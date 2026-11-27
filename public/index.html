@@ -9,38 +9,81 @@
   <meta name="apple-mobile-web-app-title" content="なろうReader">
   <title>なろうReader</title>
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles-v092.css">
 </head>
 <body>
+  <!-- build: v0.9.2 -->
   <main id="home" class="landing">
     <section class="hero-card">
       <div class="logo-mark">読</div>
       <h1>なろうReader</h1>
       <p class="lead">本文に集中するための、個人用リーダー。</p>
       <form id="urlForm" class="url-form">
-        <input id="episodeUrl" value="https://ncode.syosetu.com/n3669fw/420/" inputmode="url" autocomplete="off" aria-label="各話URL">
+        <input id="episodeUrl" value="" inputmode="url" autocomplete="off" aria-label="各話URL">
         <button type="submit">読む</button>
       </form>
       <p class="hint">「小説家になろう」の各話URLを貼り付けてください。</p>
+      <div class="home-meta"><p id="prefetchStatus" class="prefetch-status">先読み 0/10</p><p class="app-version">v0.9.2</p></div>
+    </section>
+
+    <section id="newEpisodeCard" class="history-card new-episode-card">
+      <div class="new-episode-head"><h2>新話のお知らせ <span id="newEpisodeCount" class="new-episode-badge hidden"></span></h2><button id="newEpisodeRefresh" class="text-button hidden" type="button">更新</button></div>
+      <div id="newEpisodeSetup" class="new-episode-setup">
+        <p>最新話と読み直しを別々に管理できます。</p>
+        <p class="new-episode-note">小説家になろうの登録ユーザーで、<a href="https://dev.syosetu.com/site/guideline/" target="_blank" rel="noopener noreferrer">API利用ガイドライン</a>の利用条件を満たす場合に有効にしてください。</p>
+        <button id="newEpisodeEnable" type="button" class="new-episode-primary">利用条件を確認して有効にする</button>
+      </div>
+      <p id="newEpisodeStatus" class="new-episode-note" aria-live="polite"></p>
+      <div id="newEpisodeList" class="new-episode-list"></div>
+      <p class="new-episode-note">情報提供：<a href="https://dev.syosetu.com/" target="_blank" rel="noopener noreferrer">なろうデベロッパー</a></p>
+      <button id="newEpisodeDisable" class="text-button hidden" type="button">自動チェックをオフ</button>
     </section>
 
     <section id="historyCard" class="history-card hidden">
-      <h2>つづきから</h2>
+      <h2>読み直し・つづきから</h2>
       <div id="historyList" class="history-list"></div>
+    </section>
+
+    <section class="history-card creative-story-card">
+      <div class="creative-story-head">
+        <div>
+          <p class="creative-kicker">創作外伝 / 非公式二次創作</p>
+          <h2>天秤の外側</h2>
+        </div>
+        <span class="creative-badge">NEW</span>
+      </div>
+      <p class="creative-story-title">第一天使メルスは、ヘルモードを選ぶ少年を見た</p>
+      <p class="creative-story-desc">エルメア＋メルス視点。転生直前から、アレンたちが学園都市の魔導列車に乗る頃まで。</p>
+      <button id="openElmeaSideStory" class="creative-story-open" type="button">外伝を読む</button>
     </section>
   </main>
 
   <div id="reader" class="reader-shell theme-paper hidden">
     <div id="progress" class="progress"></div>
     <header class="topbar">
-      <button id="homeButton" class="icon-button" aria-label="ホーム">⌂</button>
       <div class="top-title"><span id="workTitle"></span><strong id="countTop"></strong></div>
-      <button id="settingsButton" class="icon-button" aria-label="表示設定">Aa</button>
+      <div class="reader-more-wrap">
+      <button id="readerMoreButton" class="reader-more-button" type="button" aria-label="メニュー" aria-expanded="false">•••<span id="newEpisodeDot" class="new-episode-dot hidden" aria-hidden="true"></span></button>
+      <div id="readerMoreMenu" class="reader-more-menu hidden">
+        <button id="readerMoreSettings" type="button">
+          <span class="reader-more-icon">Aa</span><span>表示設定</span>
+        </button>
+        <button id="readerMoreToc" type="button">
+          <span class="reader-more-icon">☰</span><span>目次</span>
+        </button>
+        <button id="readerMoreNew" type="button" class="hidden"><span class="reader-more-icon">●</span><span id="readerMoreNewLabel">新話のお知らせ</span></button>
+        <button id="readerMoreReadDone" type="button" class="hidden"><span class="reader-more-icon">✓</span><span>この話を読了にする</span></button>
+        <button id="readerMoreHome" type="button">
+          <span class="reader-more-icon">⌂</span><span>ホーム</span>
+        </button>
+      </div>
+    </div>
     </header>
 
     <aside id="settingsPanel" class="settings-panel hidden">
-      <label>文字サイズ <input id="fontSize" type="range" min="15" max="30"><span id="fontSizeValue"></span></label>
-      <label>行間 <input id="lineHeight" type="range" min="1.4" max="2.8" step="0.1"><span id="lineHeightValue"></span></label>
+      <label id="fontSizeRow">文字サイズ <input id="fontSize" type="range" min="15" max="30"><span id="fontSizeValue"></span></label>
+      <label id="lineHeightRow">行間 <input id="lineHeight" type="range" min="1.4" max="2.8" step="0.1"><span id="lineHeightValue"></span></label>
+      <div id="verticalFixedNote" class="vertical-fixed-note hidden">縦書き：18px / 行間1.6 固定</div>
       <label id="widthRow">本文幅 <input id="readerWidth" type="range" min="520" max="960" step="20"><span id="readerWidthValue"></span></label>
       <div class="writing-choices">
         <button id="horizontalButton" type="button">横書き</button>
@@ -67,17 +110,148 @@
       </nav>
     </main>
 
-    <div class="speech-bar">
-      <button id="speechButton">▶ 読み上げ</button>
-      <label>速度
-        <select id="speechRate">
-          <option value="0.8">0.8×</option><option value="1" selected>1.0×</option>
-          <option value="1.2">1.2×</option><option value="1.4">1.4×</option>
-          <option value="1.6">1.6×</option><option value="1.8">1.8×</option>
-        </select>
-      </label>
-    </div>
+    <div class="control-bar" aria-label="読書操作">
+      <button id="horizontalPrevButton" class="control-button episode-inline-control hidden" aria-label="前の話"><span class="control-icon">‹</span><span>前話</span></button>
+      <button id="horizontalNextButton" class="control-button episode-inline-control hidden" aria-label="次の話"><span class="control-icon">›</span><span>次話</span></button>
+      <div id="pageBar" class="page-bar page-control hidden" aria-label="縦書きページ操作">
+        <button id="nextPageButton" aria-label="次のページ">‹</button>
+        <button id="pageIndicator" class="page-indicator" aria-label="ページを指定して移動">1 / 1</button>
+        <button id="prevPageButton" aria-label="前のページ">›</button>
+      </div>
+      <button id="speechQuickDictionaryButton" class="control-button speech-dict-quick hidden" aria-label="読みを追加"><span class="control-icon">辞＋</span><span>読み</span></button>
+      <button id="speechButton" class="control-button speech-control icon-only" aria-label="読み上げ"><span class="control-icon">▶</span></button>
+    </div></div>
   </div>
+
+
+  <dialog id="tocDialog" class="toc-dialog">
+    <div class="dialog-card toc-dialog-card">
+      <div class="toc-head">
+        <div>
+          <h2>目次</h2>
+          <p id="tocWorkTitle" class="toc-work-title"></p>
+        </div>
+        <button id="tocClose" type="button" class="toc-close" aria-label="閉じる">×</button>
+      </div>
+
+      <div class="toc-tabs">
+        <button id="tocCurrentTab" type="button" class="active">現在章</button>
+        <button id="tocAllTab" type="button">全章</button>
+      </div>
+
+      <div id="tocStatus" class="toc-status">目次を読み込んでいます…</div>
+      <div id="tocContent" class="toc-content"></div>
+    </div>
+  </dialog>
+
+  <dialog id="pageJumpDialog">
+    <form method="dialog" class="dialog-card page-jump-card">
+      <h2>移動</h2>
+
+      <section class="jump-section">
+        <div class="jump-section-title">話数</div>
+        <div class="episode-jump-row">
+          <button id="episodePrevJump" type="button" aria-label="前の話">−</button>
+          <input id="episodeJumpNumber" type="number" min="1" value="1" inputmode="numeric" aria-label="話数">
+          <span id="episodeJumpTotal"></span>
+          <button id="episodeNextJump" type="button" aria-label="次の話">＋</button>
+        </div>
+      </section>
+
+      <section class="jump-section">
+        <div class="jump-section-title">ページ</div>
+        <p id="pageJumpSummary">1 / 1 ページ</p>
+        <input id="pageJumpRange" class="reverse-range" type="range" min="1" max="1" value="1">
+        <div class="page-jump-number">
+          <label for="pageJumpNumber">ページ</label>
+          <input id="pageJumpNumber" type="number" min="1" max="1" value="1" inputmode="numeric">
+        </div>
+      </section>
+
+      <div class="dialog-actions">
+        <button value="cancel">キャンセル</button>
+        <button id="pageJumpGo" value="default">移動</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="speechQuickDictionaryDialog">
+    <form method="dialog" class="dialog-card speech-quick-dict-card">
+      <h2>読みを追加</h2>
+      <p class="speech-quick-current-label">いま読み上げていた文</p>
+      <p id="speechQuickCurrentText" class="speech-quick-current"></p>
+
+      <label class="speech-quick-field">
+        <span>表記</span>
+        <input id="speechQuickFrom" type="text" autocomplete="off" placeholder="例：聖珠">
+      </label>
+      <label class="speech-quick-field">
+        <span>よみ</span>
+        <input id="speechQuickTo" type="text" autocomplete="off" placeholder="例：せいじゅ">
+      </label>
+
+      <p class="speech-help">保存すると、いまの文を新しい読みで最初から読み直して続けます。</p>
+      <div class="dialog-actions">
+        <button id="speechQuickCancel" value="cancel">キャンセル</button>
+        <button id="speechQuickSave" type="button" class="speech-quick-save">保存して再開</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="speechDialog">
+    <form method="dialog" class="dialog-card speech-dialog-card">
+      <div class="speech-dialog-head">
+        <div>
+          <h2>読み上げ</h2>
+          <p id="speechStatus" class="speech-status">現在話</p>
+        </div>
+        <button id="speechDialogClose" type="button" class="speech-dialog-close" aria-label="閉じる">×</button>
+      </div>
+      <button id="speechStartCurrent" type="button" class="speech-primary speech-start-current-top">現在ページから再生</button>
+
+      <section class="speech-section">
+        <div class="speech-section-title">速度</div>
+        <div class="speech-rate-grid">
+          <button type="button" data-speech-rate="0.8">0.8×</button>
+          <button type="button" data-speech-rate="1">1.0×</button>
+          <button type="button" data-speech-rate="1.2">1.2×</button>
+          <button type="button" data-speech-rate="1.4">1.4×</button>
+          <button type="button" data-speech-rate="1.6">1.6×</button>
+          <button type="button" data-speech-rate="1.8">1.8×</button>
+        </div>
+      </section>
+
+      <section class="speech-section">
+        <label class="speech-label" for="speechVoice">音声</label>
+        <select id="speechVoice" class="speech-select">
+          <option value="">自動（iPhoneの日本語音声）</option>
+        </select>
+
+        <label class="speech-check">
+          <input id="speechAutoNext" type="checkbox" checked>
+          <span>話の終わりで次の話を自動再生</span>
+        </label>
+        <p class="speech-help">通常時は読み上げ中の自動ロックを防止します。</p>
+
+        <label class="speech-check speech-experimental-check">
+          <input id="speechBackgroundExperimental" type="checkbox">
+          <span>バックグラウンド再生を試す（実験）</span>
+        </label>
+        <p class="speech-help">ON時は自動ロック防止を使わず、画面消灯・他アプリ中も読み上げ継続を試します。iPhoneでは止まる場合があります。</p>
+      </section>
+
+      <section class="speech-section">
+        <div class="speech-section-title">読み上げ辞書</div>
+        <p class="speech-help">1行に「表記=よみ」。例：ロザリナ=ろざりな</p>
+        <textarea id="speechDictionary" class="speech-dictionary" rows="4" placeholder="ロザリナ=ろざりな&#10;聖珠=せいじゅ"></textarea>
+        <button id="speechDictionarySave" type="button" class="speech-sub-button">辞書を保存</button>
+      </section>
+
+      <div class="speech-start-actions">
+        <button id="speechStartBeginning" type="button">この話の最初から</button>
+      </div>
+    </form>
+  </dialog>
 
   <main id="state" class="state hidden">
     <div id="spinner" class="spinner"></div>
@@ -87,6 +261,7 @@
 
 
 
-  <script src="/app.js" defer></script>
+  <div id="newEpisodeToast" class="new-episode-toast hidden" role="status" aria-live="polite"></div>
+  <script src="/app-v092.js" defer></script>
 </body>
 </html>

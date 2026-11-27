@@ -1,0 +1,1644 @@
+:root { color-scheme: light; font-family: -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f2efe8; color: #26231f; }
+button,input,select { font: inherit; }
+button { cursor: pointer; }
+.hidden { display:none !important; }
+.landing { min-height:100svh; display:grid; place-content:center; gap:20px; padding:24px; background:radial-gradient(circle at top,#fffaf0,#ece5d8 70%); }
+.hero-card,.history-card { width:min(720px,calc(100vw - 32px)); background:rgba(255,255,255,.88); border:1px solid rgba(80,60,30,.12); border-radius:26px; padding:30px; box-shadow:0 18px 60px rgba(50,35,15,.08); backdrop-filter:blur(14px); }
+.logo-mark { width:58px; height:58px; display:grid; place-items:center; border-radius:18px; background:#26231f; color:#fff; font-size:28px; font-family:serif; }
+h1 { margin:14px 0 8px; }.lead,.hint,.proxy-state { color:#756d63; }.proxy-state { font-size:12px; margin:8px 0 0; }
+.url-form { display:flex; gap:10px; margin-top:24px; }.url-form input { flex:1; min-width:0; padding:14px 16px; border:1px solid #d9d0c2; border-radius:14px; background:#fff; }.url-form button,.state button { border:0; padding:0 22px; min-height:48px; border-radius:14px; background:#26231f; color:#fff; font-weight:700; }
+.text-button { border:0; background:transparent; text-decoration:underline; padding:4px 0; color:#5d554c; }
+.history-card h2 { margin:0 0 12px; font-size:17px; }.history-list { display:grid; gap:8px; }.history-list button { text-align:left; border:0; background:#f7f3ed; border-radius:14px; padding:12px 14px; }.history-list span,.history-list strong { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }.history-list span { font-size:12px; color:#80776d; margin-bottom:3px; }
+.reader-shell { min-height:100svh; padding-bottom:82px; transition:background .2s,color .2s; }.theme-paper { background:#f5f0e6; color:#29251f; }.theme-white { background:#fff; color:#1f2226; }.theme-dark { background:#141517; color:#e7e3dd; color-scheme:dark; }
+.progress { position:fixed; z-index:50; top:0; left:0; height:3px; width:0; background:currentColor; opacity:.7; transition:width .1s linear; }.topbar { position:sticky; top:0; z-index:30; height:58px; display:grid; grid-template-columns:52px 1fr 52px; align-items:center; padding:0 10px; background:color-mix(in srgb,currentColor 5%,transparent); backdrop-filter:blur(18px); border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent); }.icon-button { border:0; background:transparent; color:inherit; font-weight:700; font-size:17px; }.top-title { min-width:0; text-align:center; }.top-title span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; opacity:.66; }.top-title strong { font-size:12px; }
+.settings-panel { position:fixed; z-index:45; top:66px; right:12px; width:min(360px,calc(100vw - 24px)); padding:16px; border-radius:18px; background:#fafafa; color:#252525; box-shadow:0 16px 50px rgba(0,0,0,.2); }.theme-dark .settings-panel { background:#27282b; color:#eee; }.settings-panel label { display:grid; grid-template-columns:82px 1fr 46px; align-items:center; gap:8px; font-size:13px; margin:8px 0; }.writing-choices { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:14px; }.writing-choices button,.theme-choices button { border:1px solid rgba(120,120,120,.25); border-radius:10px; padding:8px; background:transparent; color:inherit; }.writing-choices button.active { background:currentColor; color:#fff; }.theme-dark .writing-choices button.active { background:#eee; color:#111; }.theme-choices { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+.reading-column { width:min(var(--reader-width,720px),calc(100% - 36px)); margin:0 auto; }.episode-head { padding:56px 0 38px; text-align:center; border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent); }.episode-head h1 { font-family:"Yu Mincho","Hiragino Mincho ProN",serif; font-size:clamp(24px,5vw,36px); line-height:1.5; }.chapter,.counter { font-size:13px; opacity:.58; }.novel-body { padding:42px 0 80px; font-family:"Yu Mincho","Hiragino Mincho ProN",serif; font-size:var(--font-size,19px); line-height:var(--line-height,2); letter-spacing:.025em; }.novel-body p { margin:0 0 1.1em; white-space:pre-wrap; }
+.reading-column.is-vertical { width:min(1100px,calc(100% - 24px)); }.vertical-writing { writing-mode:vertical-rl; text-orientation:mixed; width:100%; height:calc(100svh - 210px); min-height:430px; max-height:820px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-inline:contain; -webkit-overflow-scrolling:touch; padding:34px 30px; scrollbar-width:thin; scroll-behavior:smooth; line-break:strict; word-break:normal; }.vertical-writing p { margin:0 0 0 1.15em; white-space:pre-wrap; }.vertical-writing p:last-child { margin-left:0; }.is-vertical .episode-head { padding:28px 0 22px; }.is-vertical .episode-nav { padding-top:20px; }
+.episode-nav { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding-bottom:44px; }.episode-nav button { min-height:48px; border-radius:14px; border:1px solid color-mix(in srgb,currentColor 18%,transparent); background:transparent; color:inherit; }.episode-nav button:disabled { opacity:.28; cursor:default; }
+.speech-bar { position:fixed; z-index:40; bottom:0; left:0; right:0; min-height:66px; display:flex; align-items:center; justify-content:center; gap:20px; padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)); background:color-mix(in srgb,currentColor 6%,transparent); backdrop-filter:blur(18px); border-top:1px solid color-mix(in srgb,currentColor 12%,transparent); }.speech-bar button { border:0; border-radius:999px; padding:10px 18px; background:currentColor; color:#fff; }.theme-dark .speech-bar button { background:#eee; color:#111; }.speech-bar label { font-size:12px; opacity:.8; }.speech-bar select { margin-left:6px; border-radius:8px; padding:5px; }
+.state { min-height:100svh; display:grid; place-content:center; justify-items:center; gap:14px; padding:30px; text-align:center; background:#f5f0e6; }.spinner { width:32px; height:32px; border:3px solid #d9d0c2; border-top-color:#333; border-radius:50%; animation:spin .8s linear infinite; }@keyframes spin { to { transform:rotate(360deg); } }
+dialog { border:0; padding:0; border-radius:20px; width:min(560px,calc(100vw - 28px)); box-shadow:0 24px 80px rgba(0,0,0,.3); }dialog::backdrop { background:rgba(0,0,0,.36); }.dialog-card { padding:24px; }.dialog-card h2 { margin-top:0; }.dialog-card p { color:#6b645b; line-height:1.7; }.dialog-card input { width:100%; padding:13px 14px; border:1px solid #d4ccc0; border-radius:12px; }.dialog-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }.dialog-actions button { border:0; border-radius:12px; padding:10px 16px; }.dialog-actions button[type="submit"] { background:#26231f; color:#fff; }
+@media(max-width:620px){.landing{padding:16px}.hero-card,.history-card{padding:22px;border-radius:22px}.url-form{display:grid}.episode-head{padding-top:38px}.reading-column{width:min(var(--reader-width,720px),calc(100% - 30px))}.novel-body{padding-top:32px}.vertical-writing{height:calc(100svh - 196px);min-height:360px;max-height:none;padding:26px 20px}.reading-column.is-vertical{width:calc(100% - 12px)}}
+
+/* v0.3.2: iPhone/iPad safe-area + vertical page navigation */
+.topbar {
+  height: calc(58px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+}
+.settings-panel {
+  top: calc(66px + env(safe-area-inset-top));
+}
+.reader-shell {
+  padding-bottom: calc(82px + env(safe-area-inset-bottom));
+}
+.speech-bar {
+  background: rgba(245,240,230,.94);
+  color:#29251f;
+}
+.theme-white .speech-bar { background:rgba(255,255,255,.94); color:#1f2226; }
+.theme-dark .speech-bar { background:rgba(20,21,23,.94); color:#e7e3dd; }
+.speech-bar button {
+  background:#26231f;
+  color:#fff;
+  border:1px solid rgba(0,0,0,.08);
+  font-weight:700;
+  min-width:112px;
+}
+.theme-dark .speech-bar button { background:#f1eee8; color:#111; }
+
+.vertical-writing {
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+}
+.vertical-writing::-webkit-scrollbar { display:none; }
+.vertical-writing p { scroll-snap-align:start; }
+
+.page-bar {
+  position:fixed;
+  z-index:41;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(66px + env(safe-area-inset-bottom));
+  display:grid;
+  grid-template-columns:48px minmax(100px,auto) 48px;
+  align-items:center;
+  gap:8px;
+  padding:7px 9px;
+  border-radius:999px;
+  background:rgba(245,240,230,.94);
+  color:#29251f;
+  box-shadow:0 8px 24px rgba(0,0,0,.13);
+  border:1px solid rgba(0,0,0,.08);
+  backdrop-filter:blur(16px);
+}
+.theme-white .page-bar { background:rgba(255,255,255,.95); color:#1f2226; }
+.theme-dark .page-bar { background:rgba(31,32,35,.95); color:#eee; border-color:rgba(255,255,255,.12); }
+.page-bar button {
+  border:0;
+  background:transparent;
+  color:inherit;
+  min-height:38px;
+  border-radius:999px;
+  font-weight:700;
+}
+.page-bar > button:first-child,.page-bar > button:last-child { font-size:30px; line-height:1; }
+.page-bar button:disabled { opacity:.28; }
+.page-indicator { padding:0 14px; font-size:14px; background:color-mix(in srgb,currentColor 8%,transparent)!important; }
+.vertical-active .episode-nav { padding-bottom:132px; }
+
+.page-jump-card { min-width:min(420px,calc(100vw - 28px)); }
+.page-jump-card > input[type="range"] { width:100%; margin:8px 0 18px; }
+.page-jump-number { display:flex; align-items:center; justify-content:center; gap:10px; }
+.page-jump-number input { width:96px; text-align:center; font-size:18px; }
+.page-jump-card #pageJumpSummary { text-align:center; font-weight:700; color:inherit; }
+
+@media(max-width:620px){
+  .topbar { grid-template-columns:52px 1fr 52px; }
+  .settings-panel { right:10px; width:calc(100vw - 20px); }
+  .vertical-writing { height:calc(100svh - 220px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .page-bar { bottom:calc(68px + env(safe-area-inset-bottom)); }
+}
+
+/* v0.3.4: bottom controls, vertical title, page-flip swipe, explicit theme contrast */
+.topbar {
+  height: calc(44px + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) 18px 0;
+  grid-template-columns: 1fr;
+  background: color-mix(in srgb,currentColor 4%,transparent);
+}
+.top-title { text-align:center; }
+.top-title span { font-size:12px; }
+.top-title strong { display:inline-block; margin-left:8px; font-size:11px; opacity:.7; }
+
+.reader-shell { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+.control-bar {
+  position:fixed;
+  z-index:44;
+  left:0; right:0; bottom:0;
+  min-height:72px;
+  display:grid;
+  grid-template-columns:72px 72px minmax(112px,1fr) 92px;
+  align-items:center;
+  gap:6px;
+  padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  background:rgba(245,240,230,.97);
+  color:#29251f;
+  border-top:1px solid rgba(41,37,31,.14);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.theme-white .control-bar { background:rgba(255,255,255,.97); color:#1f2226; border-top-color:rgba(31,34,38,.13); }
+.theme-dark .control-bar { background:rgba(20,21,23,.97); color:#e7e3dd; border-top-color:rgba(255,255,255,.13); }
+.control-button {
+  border:0; background:transparent; color:inherit; min-height:52px; border-radius:14px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  font-size:11px; font-weight:700;
+}
+.control-button:active { background:rgba(127,127,127,.12); }
+.control-icon { font-size:21px; line-height:1; }
+.speech-control { background:#29251f; color:#fff; flex-direction:row; gap:7px; font-size:14px; }
+.speech-control .control-icon { font-size:16px; }
+.theme-white .speech-control { background:#1f2226; color:#fff; }
+.theme-dark .speech-control { background:#f1eee8; color:#111; }
+.rate-control { display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; color:inherit; }
+.rate-control select { width:78px; color:inherit; background:transparent; border:1px solid rgba(127,127,127,.32); border-radius:10px; padding:6px 4px; }
+.theme-dark .rate-control select { background:#252629; }
+
+.settings-panel {
+  top:auto;
+  left:50%; right:auto;
+  transform:translateX(-50%);
+  bottom:calc(82px + env(safe-area-inset-bottom));
+  width:min(520px,calc(100vw - 20px));
+  max-height:min(72svh,620px);
+  overflow:auto;
+  padding:18px;
+  border-radius:22px;
+  background:#fbf8f2;
+  color:#29251f;
+  border:1px solid rgba(41,37,31,.12);
+  box-shadow:0 -10px 40px rgba(0,0,0,.18);
+}
+.theme-white .settings-panel { background:#fff; color:#1f2226; border-color:rgba(31,34,38,.12); }
+.theme-dark .settings-panel { background:#27282b; color:#eee; border-color:rgba(255,255,255,.12); }
+.settings-panel input, .settings-panel button { color:inherit; }
+.writing-choices button.active,
+.theme-paper .writing-choices button.active,
+.theme-white .writing-choices button.active { background:#29251f; color:#fff; border-color:#29251f; }
+.theme-dark .writing-choices button.active { background:#f1eee8; color:#111; border-color:#f1eee8; }
+.theme-choices button.active,
+.theme-paper .theme-choices button[data-theme="paper"].active,
+.theme-white .theme-choices button[data-theme="white"].active { outline:2px solid currentColor; outline-offset:2px; font-weight:700; }
+
+/* Vertical title is vertical too. It behaves like a short cover panel before the body. */
+.is-vertical .episode-head {
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  height:min(30svh,260px);
+  min-height:150px;
+  width:100%;
+  padding:22px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  text-align:start;
+  overflow:hidden;
+}
+.is-vertical .episode-head h1 { margin:0; font-size:clamp(22px,5.5vw,34px); line-height:1.5; }
+.is-vertical .episode-head .chapter,
+.is-vertical .episode-head .counter { margin:0; font-size:12px; }
+
+/* Vertical reading works as page-sized panels. Horizontal swipes are handled in JS. */
+.vertical-writing {
+  overflow-x:hidden;
+  overflow-y:hidden;
+  scroll-snap-type:none;
+  touch-action:pan-y;
+  user-select:text;
+  -webkit-user-select:text;
+  height:calc(100svh - 44px - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  min-height:360px;
+  max-height:none;
+  padding:28px 22px;
+}
+.vertical-writing p { scroll-snap-align:none; }
+.page-bar {
+  bottom:calc(82px + env(safe-area-inset-bottom));
+  z-index:43;
+}
+.vertical-active .episode-nav { padding-bottom:150px; }
+
+/* Remove obsolete speech bar styles from visual layout if an older cached DOM appears. */
+.speech-bar { display:none!important; }
+
+@media(max-width:620px){
+  .control-bar { grid-template-columns:62px 62px minmax(108px,1fr) 82px; gap:3px; padding-left:6px; padding-right:6px; }
+  .control-button { min-height:50px; }
+  .settings-panel { bottom:calc(80px + env(safe-area-inset-bottom)); width:calc(100vw - 16px); }
+  .settings-panel label { grid-template-columns:76px 1fr 44px; }
+  .page-bar { bottom:calc(80px + env(safe-area-inset-bottom)); }
+  .vertical-writing { height:calc(100svh - 44px - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding:24px 18px; }
+}
+
+/* v0.3.6 — vertical title only in the page flow; compact page controls beside speech */
+.vertical-episode-title { display:none; }
+.is-vertical .episode-head { display:none !important; }
+.vertical-writing .vertical-episode-title {
+  display:block;
+  font-size:clamp(24px,6vw,34px);
+  font-weight:700;
+  line-height:1.55;
+  letter-spacing:.08em;
+  margin:0 0 0 2em !important;
+  padding:0 .2em;
+  white-space:normal;
+}
+
+.control-bar {
+  grid-template-columns:50px 50px minmax(86px,96px) minmax(104px,116px) 70px;
+  gap:3px;
+  padding-left:max(5px,env(safe-area-inset-left));
+  padding-right:max(5px,env(safe-area-inset-right));
+}
+.speech-control {
+  min-height:48px;
+  padding:0 8px;
+  font-size:12px;
+  gap:5px;
+}
+.speech-control .control-icon { font-size:14px; }
+
+.page-bar.page-control {
+  position:static;
+  left:auto;
+  right:auto;
+  bottom:auto;
+  transform:none;
+  z-index:auto;
+  width:100%;
+  min-width:0;
+  display:grid;
+  grid-template-columns:26px minmax(50px,1fr) 26px;
+  align-items:center;
+  gap:1px;
+  padding:3px 2px;
+  border-radius:13px;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  background:color-mix(in srgb,currentColor 6%,transparent);
+  border:1px solid color-mix(in srgb,currentColor 16%,transparent);
+}
+.page-bar.page-control button {
+  min-height:40px;
+  padding:0;
+  border-radius:10px;
+}
+.page-bar.page-control > button:first-child,
+.page-bar.page-control > button:last-child { font-size:24px; }
+.page-bar.page-control .page-indicator {
+  font-size:12px;
+  padding:0 2px;
+  white-space:nowrap;
+}
+.vertical-active .episode-nav { padding-bottom:96px; }
+
+/* horizontal mode has no page widget: let the speech button use that room visually */
+body:not(.vertical-active) .control-bar {
+  grid-template-columns:56px 56px minmax(110px,1fr) 76px;
+}
+body:not(.vertical-active) .speech-control { grid-column:auto; }
+
+@media(max-width:390px){
+  .control-bar { grid-template-columns:46px 46px 84px 104px 66px; gap:2px; }
+  .control-button { font-size:10px; }
+  .control-icon { font-size:19px; }
+  .speech-control { font-size:11px; padding:0 5px; }
+  .rate-control select { width:64px; padding:6px 2px; }
+  .page-bar.page-control .page-indicator { font-size:11px; }
+}
+
+
+/* v0.3.7 — vertical reader uses the whole reading viewport.
+   Episode navigation is removed from the document flow in vertical mode,
+   so the large blank area beneath the page disappears. */
+body.vertical-active .episode-nav {
+  display: none !important;
+}
+
+body.vertical-active .reading-column {
+  margin-bottom: 0;
+}
+
+body.vertical-active .vertical-writing {
+  margin-bottom: 0;
+  padding-bottom: 14px;
+}
+
+/* Keep the reading page right above the fixed bottom controls. */
+@media (max-width: 620px) {
+  body.vertical-active .vertical-writing {
+    height: calc(
+      100dvh
+      - 44px
+      - 86px
+      - env(safe-area-inset-top)
+      - env(safe-area-inset-bottom)
+    );
+    min-height: 0;
+  }
+}
+
+
+/* v0.3.8: page arrows become episode navigation at the edges. */
+.page-bar.page-control button.episode-edge {
+  width:auto;
+  min-width:72px;
+  padding:0 12px;
+  font-size:13px !important;
+  font-weight:700;
+  white-space:nowrap;
+}
+@media (max-width:430px) {
+  .page-bar.page-control button.episode-edge {
+    min-width:62px;
+    padding:0 8px;
+    font-size:12px !important;
+  }
+}
+
+
+/* v0.3.9 -------------------------------------------------------------- */
+.app-version {
+  margin: 16px 0 0;
+  text-align: right;
+  font-size: 11px;
+  color: #948a7d;
+}
+
+/* Bottom bar: home / display / speech icon / page widget */
+.control-bar {
+  grid-template-columns: 52px 52px 52px minmax(124px, 1fr) !important;
+}
+.speech-control.icon-only {
+  min-width: 0;
+  width: 48px;
+  padding: 0;
+  justify-self: center;
+  border-radius: 14px;
+}
+.speech-control.icon-only .control-icon {
+  font-size: 18px;
+}
+.rate-control { display:none !important; }
+
+/* Page/episode jump dialog */
+.jump-section {
+  padding: 12px 0;
+  border-top: 1px solid rgba(127,127,127,.18);
+}
+.jump-section:first-of-type { border-top: 0; padding-top: 2px; }
+.jump-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: .65;
+  margin-bottom: 8px;
+}
+.episode-jump-row {
+  display:grid;
+  grid-template-columns: 44px minmax(84px,110px) auto 44px;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.episode-jump-row button {
+  height:42px;
+  border:0;
+  border-radius:11px;
+  font-size:22px;
+}
+.episode-jump-row input {
+  text-align:center;
+  font-size:18px;
+  padding:9px 8px !important;
+}
+.episode-jump-row span {
+  min-width:56px;
+  font-size:13px;
+  opacity:.7;
+  white-space:nowrap;
+}
+
+/* In vertical reading, page 1 should be on the RIGHT and the last page on the LEFT. */
+.reverse-range {
+  direction: rtl;
+}
+
+/* Speech rate chooser */
+.speech-dialog-card { min-width:min(360px,calc(100vw - 28px)); }
+.speech-rate-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.speech-rate-grid button {
+  min-height:48px;
+  border:1px solid rgba(127,127,127,.22);
+  border-radius:12px;
+  background:transparent;
+  color:inherit;
+  font-weight:700;
+}
+
+/* Edge buttons need enough room for 前の話 / 次の話. */
+.page-bar.page-control {
+  grid-template-columns:minmax(54px,auto) minmax(64px,1fr) minmax(54px,auto);
+}
+.page-bar.page-control button.episode-edge {
+  min-width:64px;
+}
+
+@media(max-width:390px){
+  .control-bar {
+    grid-template-columns:44px 44px 44px minmax(118px,1fr) !important;
+  }
+  .page-bar.page-control { grid-template-columns:58px minmax(54px,1fr) 58px; }
+  .page-bar.page-control button.episode-edge { min-width:58px; padding:0 4px; }
+}
+
+/* v0.4.0: episode count parser fix */
+
+
+/* v0.4.1
+   Vertical pagination now advances by the readable inner width (JS).
+   Keep a little extra inline breathing room at the viewport edges so glyphs
+   and punctuation never sit flush against the cut line. */
+body.vertical-active .vertical-writing {
+  scroll-padding-inline: 0;
+}
+
+@media (max-width: 620px) {
+  body.vertical-active .vertical-writing {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
+
+/* v0.4.2 --------------------------------------------------------------
+   Pagination is now based on the browser's real rendered vertical-line
+   rectangles, not a fixed pixel stride. This keeps page boundaries between
+   columns even when paragraphs/blank lines/font settings change. */
+body.vertical-active .vertical-writing {
+  scroll-snap-type: none !important;
+}
+
+body.vertical-active .vertical-writing p,
+body.vertical-active .vertical-writing .vertical-episode-title {
+  scroll-snap-align: none !important;
+}
+
+@media (max-width: 620px) {
+  body.vertical-active .vertical-writing {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+
+/* v0.4.3 --------------------------------------------------------------
+   A horizontal finger swipe used to do two things at once on iPhone:
+   1) Safari natively scrolled the overflow area, and
+   2) our touchend handler advanced one page.
+   Depending on swipe strength this could jump over a page.
+   Let vertical gestures pass through, but reserve horizontal gestures for
+   the reader's one-page-at-a-time handler. */
+body.vertical-active .vertical-writing {
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: auto;
+}
+
+
+/* v0.4.5 --------------------------------------------------------------
+   Page boundaries now begin at the first completely unshown vertical line.
+   A subtle inner gutter keeps the boundary column visually clear. */
+body.vertical-active .vertical-writing {
+  scroll-padding-inline: 0 !important;
+}
+
+
+/* v0.4.5 --------------------------------------------------------------
+   Vertical reading is intentionally fixed at 18px / 1.6 line-height.
+   This removes two layout variables from vertical pagination while keeping
+   the user's horizontal-reading preferences intact. */
+.vertical-fixed-note {
+  margin: 8px 0 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  text-align: center;
+  background: rgba(127,127,127,.10);
+  opacity: .78;
+}
+
+/* Horizontal mode: put previous/next episode beside the compact play button. */
+.horizontal-active .control-bar {
+  grid-template-columns: 44px 44px minmax(48px,1fr) 48px minmax(48px,1fr) !important;
+  gap: 4px;
+}
+.episode-inline-control {
+  min-width: 0;
+  padding: 0 4px;
+}
+.episode-inline-control .control-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+.episode-inline-control span:last-child {
+  font-size: 10px;
+}
+.episode-inline-control:disabled {
+  opacity: .28;
+}
+
+/* The old end-of-document nav is redundant; bottom controls handle episode moves. */
+.horizontal-active .episode-nav,
+.vertical-active .episode-nav {
+  display: none !important;
+}
+
+@media(max-width:390px){
+  .horizontal-active .control-bar {
+    grid-template-columns: 40px 40px minmax(44px,1fr) 44px minmax(44px,1fr) !important;
+    gap: 2px;
+  }
+  .horizontal-active .control-button {
+    min-height: 48px;
+  }
+}
+
+
+/* v0.4.6: allow multi-line network errors in the state screen. */
+#stateText {
+  white-space: pre-line;
+}
+
+/* v0.4.7: last-opened episode becomes the home URL default. */
+
+
+/* v0.4.8 --------------------------------------------------------------
+   iOS Safari may reveal the first vertical line of the NEXT page at the
+   current page's left edge. Since that same line is then shown fully on the
+   next page, it looks duplicated.
+
+   Vertical mode is fixed at 18px / 1.6, so one rendered line is ~28.8px.
+   Reserve ~32px on the left edge while another page follows. The next page
+   displays that line in full; the final page is never masked. */
+body.vertical-active .vertical-writing {
+  position: relative;
+}
+
+/* A fixed visual gutter at the viewport's left edge.
+   `clip-path` is viewport-relative for the scroll container and avoids
+   covering controls outside the reading area. */
+body.vertical-active .vertical-writing.mask-next-column {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--page-boundary-mask, 31px),
+    #000 var(--page-boundary-mask, 31px),
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--page-boundary-mask, 31px),
+    #000 var(--page-boundary-mask, 31px),
+    #000 100%
+  );
+}
+
+/* Keep the transition crisp; no faded half-glyphs. */
+@supports not ((-webkit-mask-image: linear-gradient(#000,#000)) or (mask-image: linear-gradient(#000,#000))) {
+  body.vertical-active .vertical-writing.mask-next-column {
+    clip-path: inset(0 0 0 var(--page-boundary-mask, 31px));
+  }
+}
+
+
+/* v0.4.9 -------------------------------------------------------------- */
+.home-meta {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.home-meta .app-version { margin: 0; }
+.prefetch-status {
+  margin: 0;
+  font-size: 11px;
+  color: #948a7d;
+  white-space: nowrap;
+}
+
+
+/* v0.5.1 --------------------------------------------------------------
+   Keep the roomy v0.4.9 layout.
+   JS measures the real vertical column pitch, calculates how much of a
+   partial next column can leak into the viewport, and masks only that small
+   remainder instead of hiding a full column. */
+body.vertical-active .vertical-writing.mask-next-column {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--page-boundary-mask, 0px),
+    #000 var(--page-boundary-mask, 0px),
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--page-boundary-mask, 0px),
+    #000 var(--page-boundary-mask, 0px),
+    #000 100%
+  );
+}
+
+
+/* v0.5.2
+   No visual layout change. Final-page de-duplication is handled in JS. */
+
+
+/* v0.5.3 --------------------------------------------------------------
+   Vertical pagination is now a deterministic whole-column step.
+   iOS Safari smooth scrolling/snap could leave page 1 visually displayed while
+   the counter changed to 2, making the next tap jump to page 3. */
+body.vertical-active .vertical-writing {
+  scroll-behavior: auto !important;
+  scroll-snap-type: none !important;
+}
+body.vertical-active .vertical-writing * {
+  scroll-snap-align: none !important;
+}
+
+
+/* v0.5.4 --------------------------------------------------------------
+   Only hide the exact number of pixels where the NEXT page's first vertical
+   column actually leaks across the current page's left boundary.
+   No fixed 31px/column-width mask. */
+body.vertical-active .vertical-writing.has-page-edge-peek {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--page-edge-peek, 0px),
+    #000 var(--page-edge-peek, 0px),
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    transparent var(--page-edge-peek, 0px),
+    #000 var(--page-edge-peek, 0px),
+    #000 100%
+  );
+}
+
+/* Page positioning remains instant/deterministic.
+   This tiny post-turn animation adds a bit of "page changed" feedback without
+   reintroducing Safari smooth-scroll page skipping. */
+body.vertical-active .vertical-writing.page-turn-next {
+  animation: narouPageTurnNext 145ms ease-out both;
+}
+body.vertical-active .vertical-writing.page-turn-prev {
+  animation: narouPageTurnPrev 145ms ease-out both;
+}
+
+@keyframes narouPageTurnNext {
+  from { opacity: .72; transform: translateX(-7px); }
+  to   { opacity: 1;   transform: translateX(0); }
+}
+@keyframes narouPageTurnPrev {
+  from { opacity: .72; transform: translateX(7px); }
+  to   { opacity: 1;   transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.vertical-active .vertical-writing.page-turn-next,
+  body.vertical-active .vertical-writing.page-turn-prev {
+    animation: none;
+  }
+}
+
+
+/* v0.5.5
+   Prefetch loading/retry state is fully separated from foreground episode loading.
+   No visual layout changes. */
+
+/* v0.5.6: PWA auto-update; no layout changes. */
+
+
+/* v0.5.7 --------------------------------------------------------------
+   The vertical reading viewport is dynamically snapped in JS to an exact
+   integer number of rendered columns. Previous versions advanced by less than
+   the visible viewport width and then tried to mask the overlap. That could
+   still show part of the next page on the current page.
+
+   v0.5.7 removes edge masks entirely: visible width == page step. */
+body.vertical-active .vertical-writing {
+  overflow-x: hidden !important;
+}
+
+/* Explicitly neutralize previous edge-mask rules. */
+body.vertical-active .vertical-writing.mask-next-column,
+body.vertical-active .vertical-writing.has-page-edge-peek {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  clip-path: none !important;
+}
+
+
+/* v0.5.8 --------------------------------------------------------------
+   Logical vertical pagination.
+   The browser no longer decides page boundaries by horizontal scrolling.
+   JS calculates: characters per column -> columns per paragraph -> pages.
+   Each page is rendered independently, so adjacent pages cannot overlap. */
+body.vertical-active .vertical-writing.logical-pagination {
+  writing-mode: horizontal-tb !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  clip-path: none !important;
+}
+
+body.vertical-active .vertical-writing.logical-pagination .logical-page-frame {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: stretch;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+body.vertical-active .vertical-writing.logical-pagination .logical-column {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: auto;
+  height: 100%;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: pre-wrap;
+  line-height: 1;
+  letter-spacing: .025em;
+  font-size: 18px;
+  font-family: "Yu Mincho","Hiragino Mincho ProN",serif;
+  overflow: hidden;
+}
+
+body.vertical-active .vertical-writing.logical-pagination .logical-title-column {
+  flex-basis: auto;
+  width: auto;
+  font-size: clamp(24px,6vw,34px);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+body.vertical-active .vertical-writing.logical-pagination .logical-column-spacer {
+  flex: 0 0 auto;
+  width: auto;
+  height: 100%;
+}
+
+/* Old scroll-based boundary fixes are explicitly disabled. */
+body.vertical-active .vertical-writing.logical-pagination.mask-next-column,
+body.vertical-active .vertical-writing.logical-pagination.has-page-edge-peek {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  clip-path: none !important;
+}
+
+
+/* v0.5.9
+   Logical vertical pages use two more columns per page.
+   No change to character count per column. */
+
+
+/* v0.6.0 --------------------------------------------------------------
+   Page packing now uses actual logical pixel widths per item.
+   JS sets width/flex-basis directly for normal columns, title columns and spacers.
+   This lets each page fit as much as possible without a fixed +1/+2 column rule. */
+body.vertical-active .vertical-writing.logical-pagination .logical-column,
+body.vertical-active .vertical-writing.logical-pagination .logical-title-column,
+body.vertical-active .vertical-writing.logical-pagination .logical-column-spacer {
+  flex-shrink: 0 !important;
+}
+
+body.vertical-active .vertical-writing.logical-pagination .logical-column {
+  min-width: 0;
+}
+
+body.vertical-active .vertical-writing.logical-pagination .logical-title-column {
+  min-width: 0;
+}
+
+body.vertical-active .vertical-writing.logical-pagination .logical-column-spacer {
+  min-width: 0;
+}
+
+
+/* v0.6.1 --------------------------------------------------------------
+   v0.6.0 still left roughly one column of usable horizontal space.
+   Rather than over-packing beyond the measured content width, reclaim that
+   space safely by reducing only the logical-reader's left/right padding.
+   This increases the actual measurable width, so page packing remains honest. */
+body.vertical-active .vertical-writing.logical-pagination {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+/* On narrow iPhone layouts use the same compact side padding. */
+@media(max-width:620px) {
+  body.vertical-active .vertical-writing.logical-pagination {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+}
+
+
+/* v0.6.2 --------------------------------------------------------------
+   Center the actual group of columns inside each logical page.
+   Full pages look effectively unchanged; pages with fewer columns no longer
+   sit noticeably toward the right side. */
+body.vertical-active .vertical-writing.logical-pagination .logical-page-frame {
+  justify-content: center !important;
+}
+
+
+/* v0.6.3
+   No layout-width changes. Logical page centering from v0.6.2 is preserved.
+   Only normal vertical body columns gain +2 characters. */
+
+
+/* v0.6.4 --------------------------------------------------------------
+   Center normal logical pages, but keep the final page anchored to the right.
+   This avoids a short 2–3 column ending floating in the middle of the screen. */
+body.vertical-active .vertical-writing.logical-pagination .logical-page-frame {
+  justify-content: center !important;
+}
+
+body.vertical-active .vertical-writing.logical-pagination .logical-page-frame.logical-last-page {
+  justify-content: flex-start !important; /* row-reverse => visually right anchored */
+}
+
+/* v0.6.5: keep v0.6.4 alignment/layout; body columns -1 character. */
+
+
+/* v0.7.0 --------------------------------------------------------------
+   Continuous reading mode */
+.speech-dialog-card {
+  width: min(92vw, 560px);
+  max-height: min(82vh, 760px);
+  overflow: auto;
+}
+.speech-dialog-head h2 {
+  margin-bottom: 4px;
+}
+.speech-status {
+  margin: 0;
+  opacity: .62;
+  font-size: 14px;
+}
+.speech-section {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(128,128,128,.22);
+}
+.speech-section-title,
+.speech-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+.speech-rate-grid button.active {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.speech-select,
+.speech-dictionary {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid rgba(128,128,128,.35);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.speech-select {
+  min-height: 46px;
+  padding: 0 12px;
+}
+.speech-dictionary {
+  margin-top: 8px;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.55;
+}
+.speech-help {
+  margin: -2px 0 5px;
+  font-size: 12px;
+  opacity: .62;
+}
+.speech-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 13px;
+}
+.speech-check input {
+  width: 20px;
+  height: 20px;
+}
+.speech-sub-button {
+  margin-top: 8px;
+  min-height: 40px;
+}
+.speech-start-actions {
+  display: grid;
+  gap: 9px;
+  margin-top: 20px;
+}
+.speech-start-actions button {
+  min-height: 52px;
+  border-radius: 14px;
+}
+.speech-start-actions .speech-primary {
+  font-weight: 700;
+}
+
+/* v0.7.1: speech punctuation normalization */
+
+/* v0.7.2: speech dictionary sorted by reading */
+
+
+/* v0.7.3 --------------------------------------------------------------
+   Add pronunciation corrections while continuous reading is running. */
+.speech-dict-quick {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+  min-width: 48px;
+}
+.speech-dict-quick .control-icon {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.08em;
+}
+.speech-quick-dict-card {
+  width: min(88vw, 460px);
+}
+.speech-quick-current-label {
+  margin: 0 0 5px;
+  font-size: 12px;
+  opacity: .62;
+}
+.speech-quick-current {
+  margin: 0 0 18px !important;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(128,128,128,.09);
+  max-height: 120px;
+  overflow: auto;
+  font-size: 14px;
+}
+.speech-quick-field {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+.speech-quick-field span {
+  font-weight: 700;
+  font-size: 14px;
+}
+.speech-quick-field input {
+  box-sizing: border-box;
+}
+.speech-quick-save {
+  background: #26231f !important;
+  color: #fff !important;
+}
+@media(max-width:620px) {
+  .control-bar:has(.speech-dict-quick:not(.hidden)) {
+    gap: 4px;
+  }
+  .speech-dict-quick span:last-child {
+    display: none;
+  }
+}
+
+
+/* v0.7.4 --------------------------------------------------------------
+   Keep bottom controls on one row by moving Home / Aa into an overflow menu. */
+.reader-more-wrap {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: 12px;
+  z-index: 220;
+}
+
+.reader-more-button {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  padding: 0 0 3px;
+  border: 1px solid rgba(128,128,128,.22);
+  border-radius: 50%;
+  background: rgba(250,248,244,.94);
+  color: inherit;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 1px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.reader-more-menu {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 168px;
+  padding: 7px;
+  border: 1px solid rgba(128,128,128,.2);
+  border-radius: 14px;
+  background: rgba(250,248,244,.98);
+  box-shadow: 0 10px 28px rgba(0,0,0,.15);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.reader-more-menu.hidden {
+  display: none !important;
+}
+
+.reader-more-menu button {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+}
+
+.reader-more-menu button:active {
+  background: rgba(128,128,128,.12);
+}
+
+.reader-more-icon {
+  width: 28px;
+  flex: 0 0 28px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.control-bar {
+  flex-wrap: nowrap !important;
+}
+
+.control-bar .control-button {
+  min-width: 0;
+}
+
+.control-bar .speech-dict-quick {
+  flex-shrink: 0;
+}
+
+body.theme-black .reader-more-button,
+body.theme-black .reader-more-menu {
+  background: rgba(28,28,28,.96);
+  border-color: rgba(255,255,255,.14);
+}
+
+body.theme-white .reader-more-button,
+body.theme-white .reader-more-menu {
+  background: rgba(255,255,255,.97);
+}
+
+
+/* v0.7.5 --------------------------------------------------------------
+   Overflow menu is part of the top header, not a floating circular control. */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar .top-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.topbar .reader-more-wrap {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  flex: 0 0 auto;
+  z-index: 230;
+}
+
+.topbar .reader-more-button {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: inherit !important;
+  font-size: 24px !important;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.topbar .reader-more-menu {
+  top: calc(100% + 6px) !important;
+  right: 0 !important;
+}
+
+/* Paper/default */
+.reader-shell.theme-paper .reader-more-menu {
+  background: #f7f1e7 !important;
+  color: #2d2822 !important;
+  border-color: rgba(45,40,34,.18) !important;
+}
+
+/* White */
+.reader-shell.theme-white .reader-more-menu {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border-color: rgba(0,0,0,.14) !important;
+}
+
+/* Black */
+.reader-shell.theme-black .reader-more-menu {
+  background: #111111 !important;
+  color: #f3f3f3 !important;
+  border-color: rgba(255,255,255,.18) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.45) !important;
+}
+
+.reader-shell.theme-black .reader-more-menu button {
+  color: #f3f3f3 !important;
+}
+
+.reader-shell.theme-black .reader-more-menu button:active {
+  background: rgba(255,255,255,.10) !important;
+}
+
+.reader-shell.theme-black .reader-more-button {
+  color: #f3f3f3 !important;
+}
+
+.reader-shell.theme-white .reader-more-button {
+  color: #111111 !important;
+}
+
+.reader-shell.theme-paper .reader-more-button {
+  color: #2d2822 !important;
+}
+
+/* v0.7.6: screen wake lock during speech */
+
+
+/* v0.7.7 --------------------------------------------------------------
+   Experimental background speech option */
+.speech-experimental-check {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(128,128,128,.28);
+}
+
+
+/* v0.8.0 --------------------------------------------------------------
+   Local creative side story on the home screen. */
+.creative-story-card {
+  margin-top: 16px;
+}
+
+.creative-story-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.creative-story-head h2 {
+  margin: 2px 0 0;
+}
+
+.creative-kicker {
+  margin: 0;
+  font-size: 12px;
+  opacity: .62;
+  letter-spacing: .04em;
+}
+
+.creative-badge {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: .72;
+}
+
+.creative-story-title {
+  margin: 14px 0 6px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.creative-story-desc {
+  margin: 0;
+  opacity: .72;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.creative-story-open {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 15px;
+  border-radius: 13px;
+  font-weight: 700;
+}
+
+/* Chapter-style headings embedded in the local story paragraphs. */
+.novel-body p:first-child {
+  font-weight: 700;
+}
+
+
+/* v0.8.1 --------------------------------------------------------------
+   Speech UX + robust theme handling for the reader overflow menu. */
+.speech-start-current-top {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 14px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+/* Reader theme classes may live on #reader itself; target them directly. */
+#reader.theme-black .reader-more-button {
+  color: #f4f4f4 !important;
+  background: transparent !important;
+}
+#reader.theme-black .reader-more-menu {
+  background: #111 !important;
+  color: #f4f4f4 !important;
+  border-color: rgba(255,255,255,.18) !important;
+}
+#reader.theme-black .reader-more-menu button,
+#reader.theme-black .reader-more-menu .reader-more-icon {
+  color: #f4f4f4 !important;
+}
+#reader.theme-black .reader-more-menu button:active {
+  background: rgba(255,255,255,.10) !important;
+}
+
+#reader.theme-white .reader-more-menu {
+  background: #fff !important;
+  color: #111 !important;
+}
+#reader.theme-paper .reader-more-menu {
+  background: #f7f1e7 !important;
+  color: #2d2822 !important;
+}
+
+
+/* v0.9.0 --------------------------------------------------------------
+   Chapter / episode table of contents */
+.toc-dialog {
+  width: min(94vw, 720px);
+  max-width: 720px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.toc-dialog::backdrop {
+  background: rgba(0,0,0,.48);
+}
+.toc-dialog-card {
+  width: 100%;
+  box-sizing: border-box;
+  max-height: min(86vh, 820px);
+  padding: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+}
+.toc-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.toc-head > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.toc-head h2 {
+  margin: 0;
+}
+.toc-work-title {
+  margin: 5px 0 0;
+  font-size: 12px;
+  opacity: .62;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toc-close {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+}
+.toc-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(128,128,128,.12);
+}
+.toc-tabs button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+}
+.toc-tabs button.active {
+  background: rgba(128,128,128,.18);
+}
+.toc-status {
+  min-height: 20px;
+  margin: 13px 2px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: .72;
+}
+.toc-content {
+  min-height: 180px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.toc-episode-list {
+  display: grid;
+  gap: 5px;
+}
+.toc-episode {
+  width: 100%;
+  min-height: 49px;
+  display: grid;
+  grid-template-columns: 72px 1fr 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  text-align: left;
+}
+.toc-episode-no {
+  font-size: 12px;
+  opacity: .6;
+  font-variant-numeric: tabular-nums;
+}
+.toc-episode-title {
+  min-width: 0;
+  line-height: 1.4;
+}
+.toc-current-marker {
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: .6;
+}
+.toc-episode.current {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  font-weight: 700;
+}
+.toc-episode.current .toc-current-marker {
+  opacity: 1;
+}
+.toc-chapter {
+  border-bottom: 1px solid rgba(128,128,128,.20);
+  padding-bottom: 7px;
+  margin-bottom: 7px;
+}
+.toc-chapter-head {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+.toc-chapter-labels {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: grid;
+  gap: 3px;
+}
+.toc-chapter-labels strong {
+  line-height: 1.4;
+}
+.toc-chapter-labels small {
+  opacity: .58;
+}
+.toc-chapter-arrow {
+  flex: 0 0 28px;
+  text-align: center;
+  font-size: 18px;
+}
+.toc-chapter.current > .toc-chapter-head {
+  font-weight: 700;
+}
+.toc-error {
+  padding: 18px 4px;
+  opacity: .7;
+}
+
+/* Theme-aware TOC dialog */
+.toc-dialog[data-theme="paper"] .toc-dialog-card {
+  background: #f7f1e7;
+  color: #2d2822;
+}
+.toc-dialog[data-theme="white"] .toc-dialog-card {
+  background: #fff;
+  color: #111;
+}
+.toc-dialog[data-theme="dark"] .toc-dialog-card {
+  background: #111;
+  color: #f3f3f3;
+  border: 1px solid rgba(255,255,255,.14);
+}
+.toc-dialog[data-theme="dark"] button {
+  color: #f3f3f3;
+  border-color: rgba(255,255,255,.18);
+  background-color: rgba(255,255,255,.05);
+}
+.toc-dialog[data-theme="dark"] .toc-chapter-head {
+  background: transparent;
+}
+.toc-dialog[data-theme="dark"] .toc-tabs {
+  background: rgba(255,255,255,.08);
+}
+.toc-dialog[data-theme="dark"] .toc-tabs button {
+  background: transparent;
+}
+.toc-dialog[data-theme="dark"] .toc-tabs button.active {
+  background: rgba(255,255,255,.14);
+}
+
+/* Actual black theme key in settings is "dark". */
+#reader.theme-dark .reader-more-button {
+  color: #f4f4f4 !important;
+  background: transparent !important;
+}
+#reader.theme-dark .reader-more-menu {
+  background: #111 !important;
+  color: #f4f4f4 !important;
+  border-color: rgba(255,255,255,.18) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.45) !important;
+}
+#reader.theme-dark .reader-more-menu button,
+#reader.theme-dark .reader-more-menu .reader-more-icon {
+  color: #f4f4f4 !important;
+}
+#reader.theme-dark .reader-more-menu button:active {
+  background: rgba(255,255,255,.10) !important;
+}
+
+@media(max-width:620px) {
+  .toc-dialog {
+    width: calc(100vw - 16px);
+  }
+  .toc-dialog-card {
+    max-height: 88vh;
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .toc-episode {
+    grid-template-columns: 62px 1fr 34px;
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+}
+
+
+/* v0.9.1 --------------------------------------------------------------
+   Speech dialog: close with X. */
+.speech-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.speech-dialog-head > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.speech-dialog-close {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(127,127,127,.28);
+  background: transparent;
+  color: inherit;
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* Bottom reader controls:
+   page/episode controls use the available left area; Play stays at far right. */
+.control-bar {
+  display: flex !important;
+  grid-template-columns: none !important;
+  align-items: center;
+  gap: 8px !important;
+}
+.control-bar .page-bar.page-control {
+  order: 10;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 520px;
+}
+.control-bar #horizontalPrevButton {
+  order: 10;
+  flex: 1 1 0;
+}
+.control-bar #horizontalNextButton {
+  order: 20;
+  flex: 1 1 0;
+}
+.control-bar #speechQuickDictionaryButton {
+  order: 90;
+  flex: 0 0 52px;
+}
+.control-bar #speechButton {
+  order: 100;
+  flex: 0 0 58px;
+  width: 58px;
+  min-width: 58px;
+  margin-left: auto;
+  justify-self: auto;
+}
+.vertical-active .control-bar .page-bar.page-control {
+  flex: 1 1 auto;
+}
+.horizontal-active .control-bar {
+  display: flex !important;
+}
+.horizontal-active .episode-inline-control {
+  flex: 1 1 0;
+}
+
+/* TOC entries without a cached title remain compact and clear. */
+.toc-episode-title.empty::after {
+  content: '—';
+  opacity: .28;
+}
+
+/* v0.9.2: new-release card, marker and non-blocking toast. */
+.new-episode-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.new-episode-head h2{margin:0}.new-episode-head button{min-height:40px}
+.new-episode-note{font-size:12px;line-height:1.55;color:#756d63;margin:8px 0;overflow-wrap:anywhere}
+.new-episode-note a{color:inherit;text-decoration:underline}
+.new-episode-list{display:grid;gap:10px}.new-episode-work{padding:13px;border-radius:14px;background:#f7f3ed;display:grid;gap:5px;min-width:0}
+.new-episode-work strong{line-height:1.45;overflow-wrap:anywhere}.new-episode-work label{font-size:13px;display:grid;gap:6px}
+.new-episode-work input{width:100%;min-width:0;padding:10px;border:1px solid #d9d0c2;border-radius:10px;background:white;color:#26231f}
+.new-episode-primary{width:100%;border:0;background:#26231f;color:#fff;border-radius:12px;padding:12px;min-height:44px;font-weight:700;white-space:normal}
+.new-episode-primary:disabled{background:#e3dfd7;color:#5b554c}.new-episode-work .text-button{justify-self:end;min-height:36px;font-size:12px}
+.new-episode-badge{display:inline-block;font-size:12px;padding:4px 8px;border-radius:999px;color:#fff;background:#ba352b;white-space:nowrap}
+#readerMoreButton{position:relative}.new-episode-dot{position:absolute;top:5px;right:3px;width:9px;height:9px;border-radius:50%;background:#e34e42;pointer-events:none}
+.new-episode-toast{position:fixed;z-index:100;top:calc(env(safe-area-inset-top,0px) + 52px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);padding:13px 18px;border-radius:14px;background:#26231f;color:#fff;font-size:14px;line-height:1.5;box-shadow:0 6px 25px #0003;pointer-events:none;text-align:center;overflow-wrap:anywhere}
