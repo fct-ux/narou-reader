@@ -30,7 +30,7 @@
   function remember(k,v){baseline[k]=v;saveBase();}
   function ref(k){return api.doc(db,'users',uid,'readerData',encodeURIComponent(k));}
   function schedule(){clearTimeout(timer);timer=setTimeout(()=>flush(),2200);}
-  window.readerCloud={queue(k){if(!allowed(k))return;dirty.add(k);if(remoteKnown&&!conflicts.has(k)){status('端末に保存済み・クラウド保存待ち');schedule();}}};
+  window.readerCloud={queue(k){if(!allowed(k))return;dirty.add(k);if(remoteKnown&&!conflicts.has(k)){if(!known(k))remember(k,null);status('端末に保存済み・クラウド保存待ち');schedule();}}};
   function markConflict(k,local,remote){conflicts.set(k,{local,remote});dirty.delete(k);}
   function reconcile(k,local,remote){
     // Server read must have succeeded; null is a proven missing document.
@@ -67,7 +67,7 @@
   }
   async function upload(k,forceRemote){
     const value=localStorage.getItem(k);
-    if(value===null||!valid(k,value)||!known(k))return;
+    if(value===null||!valid(k,value)||!known(k)){markConflict(k,value,known(k)?baseline[k]:null);return;}
     const expected=forceRemote===undefined?baseline[k]:forceRemote;
     const outcome=await api.runTransaction(db,async tx=>{
       const target=ref(k),snap=await tx.get(target);
