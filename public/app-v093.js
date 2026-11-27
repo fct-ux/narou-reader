@@ -1,5 +1,11 @@
 (() => {
   const $ = (id) => document.getElementById(id);
+  function saveUserData(key,value) {
+    const raw=String(value);
+    if(localStorage.getItem(key)===raw)return;
+    localStorage.setItem(key,raw);
+    window.readerCloud?.queue(key);
+  }
   const sample = 'https://ncode.syosetu.com/n3669fw/420/';
   const PROXY_URL = 'https://script.google.com/macros/s/AKfycbzl8FSa-voEdM825Ru66BjTtHXHnDU5g9wq69oURGvrthO0SAQahIlWHbYPQOltiAiQ/exec';
   const defaults = { fontSize: 19, lineHeight: 2.0, theme: 'paper', width: 720, writingMode: 'horizontal', speechRate: 1.0, speechVoice: '', speechAutoNext: true, speechBackgroundExperimental: false };
@@ -219,7 +225,7 @@
 
   function saveLastEpisodeUrl(url) {
     if (validEpisodeUrl(url)) {
-      try { localStorage.setItem(LAST_EPISODE_URL_KEY, url); } catch {}
+      try { saveUserData(LAST_EPISODE_URL_KEY, url); } catch {}
     }
   }
 
@@ -245,7 +251,7 @@
   let newState = loadJSON(NEW_KEY, {enabled:false, works:{}});
   if (!newState.works || typeof newState.works !== 'object') newState.works = {};
   let newChecking = false, newToastTimer = null, latestMode = false, restoringPosition = false;
-  function persistNew() { try { localStorage.setItem(NEW_KEY, JSON.stringify(newState)); } catch {} }
+  function persistNew() { try { saveUserData(NEW_KEY, JSON.stringify(newState)); } catch {} }
   function getHistory() { try { const h=JSON.parse(localStorage.getItem('narou-reader-history') || '[]'); return Array.isArray(h)?h:[]; } catch {return [];} }
   function monitoredWorks() {
     const works = new Map();
@@ -937,7 +943,7 @@
     try {
       const old = JSON.parse(localStorage.getItem('narou-reader-history') || '[]');
       const next = [{url:j.sourceUrl,workTitle:j.workTitle,episodeTitle:j.episodeTitle,at:Date.now()},...old.filter(x=>x.url!==j.sourceUrl)].slice(0,20);
-      localStorage.setItem('narou-reader-history', JSON.stringify(next));
+      saveUserData('narou-reader-history', JSON.stringify(next));
     } catch {}
   }
 
@@ -965,15 +971,15 @@
         // land on the previous episode's final page.
         measureVerticalPages(1);
         goToVerticalPage(verticalPageCount, false, false);
-        localStorage.setItem(positionKey('page',data.sourceUrl), String(verticalPageCount));
+        saveUserData(positionKey('page',data.sourceUrl), String(verticalPageCount));
         updateProgress();
       } else if (options.startAtBeginning) {
         if (settings.writingMode === 'vertical') {
           goToVerticalPage(1, false, false);
-          localStorage.setItem(positionKey('page',data.sourceUrl), '1');
+          saveUserData(positionKey('page',data.sourceUrl), '1');
         } else {
           window.scrollTo({top:0});
-          localStorage.setItem(positionKey('scroll',data.sourceUrl), '0');
+          saveUserData(positionKey('scroll',data.sourceUrl), '0');
         }
         updateProgress();
       } else {
@@ -1036,7 +1042,7 @@
         const previous = validSpeechRows(JSON.parse(raw));
         if (previous.length) localStorage.setItem(SPEECH_DICT_BACKUP_KEY,JSON.stringify(previous));
       }
-      localStorage.setItem(SPEECH_DICT_KEY,JSON.stringify(next));
+      saveUserData(SPEECH_DICT_KEY,JSON.stringify(next));
       speechDictionary = next;
       return true;
     } catch(e) {
@@ -1800,7 +1806,7 @@ function applySettings() {
       updateProgress();
     });
   }
-  function updateSetting(k,v){ settings={...settings,[k]:v}; localStorage.setItem('narou-reader-settings',JSON.stringify(settings)); applySettings(); }
+  function updateSetting(k,v){ settings={...settings,[k]:v}; saveUserData('narou-reader-settings',JSON.stringify(settings)); applySettings(); }
 
   function getVerticalLogicalPos(el) {
     return verticalPage - 1;
@@ -1897,7 +1903,7 @@ function applySettings() {
       requestAnimationFrame(() => animateVerticalPageTurn(direction));
     }
 
-    localStorage.setItem(positionKey('page',data.sourceUrl), String(targetPage));
+    saveUserData(positionKey('page',data.sourceUrl), String(targetPage));
   }
 
   function openPageJump() {
@@ -1935,10 +1941,10 @@ function applySettings() {
       verticalPageCount = Math.max(1, verticalLogicalPages.length || verticalPageCount);
       verticalPage = Math.min(verticalPageCount, Math.max(1, verticalPage));
       pct=verticalPageCount>1?(verticalPage-1)/(verticalPageCount-1)*100:0;
-      localStorage.setItem(positionKey('page',data.sourceUrl),String(verticalPage));
+      saveUserData(positionKey('page',data.sourceUrl),String(verticalPage));
       updatePageControls();
     }
-    else { const max=document.documentElement.scrollHeight-window.innerHeight; pct=max?window.scrollY/max*100:0; localStorage.setItem(positionKey('scroll',data.sourceUrl),String(window.scrollY)); }
+    else { const max=document.documentElement.scrollHeight-window.innerHeight; pct=max?window.scrollY/max*100:0; saveUserData(positionKey('scroll',data.sourceUrl),String(window.scrollY)); }
     $('progress').style.width=`${Math.max(0,Math.min(100,pct))}%`;
   }
 
@@ -2046,7 +2052,7 @@ function applySettings() {
 
   document.querySelectorAll('[data-speech-rate]').forEach(b=>b.onclick=()=>{
     settings={...settings,speechRate:Number(b.dataset.speechRate)};
-    localStorage.setItem('narou-reader-settings',JSON.stringify(settings));
+    saveUserData('narou-reader-settings',JSON.stringify(settings));
     document.querySelectorAll('[data-speech-rate]').forEach(x=>x.classList.toggle('active', x===b));
   });
 
@@ -2058,7 +2064,7 @@ function applySettings() {
       speechAutoNext:$('speechAutoNext').checked,
       speechBackgroundExperimental:$('speechBackgroundExperimental').checked
     };
-    localStorage.setItem('narou-reader-settings',JSON.stringify(settings));
+    saveUserData('narou-reader-settings',JSON.stringify(settings));
     refreshSpeechChunks();
     $('speechDialog').close();
     speakFrom(speechStartIndexForCurrentPage());
@@ -2072,7 +2078,7 @@ function applySettings() {
       speechAutoNext:$('speechAutoNext').checked,
       speechBackgroundExperimental:$('speechBackgroundExperimental').checked
     };
-    localStorage.setItem('narou-reader-settings',JSON.stringify(settings));
+    saveUserData('narou-reader-settings',JSON.stringify(settings));
     refreshSpeechChunks();
     $('speechDialog').close();
     speakFrom(0);
@@ -2177,6 +2183,7 @@ function applySettings() {
 
   window.addEventListener('beforeunload',stopSpeech);
 
+  loadSpeechDictionary();
   $('episodeUrl').value=sample; syncHomeUrlToLastEpisode(); renderHistory(); renderNewEpisodes();
   // Launch even if the last hourly check was recent; suppress immediate reload duplicates.
   if(newState.enabled) {
@@ -2194,7 +2201,7 @@ function applySettings() {
   // - new SW activates immediately (skipWaiting)
   // - reload once after controllerchange so the visible UI matches the new version
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', async () => {
+    const startServiceWorkerUpdate = async () => {
       try {
         const reg = await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
 
@@ -2227,5 +2234,7 @@ function applySettings() {
         // PWA update failure must never block reading.
         console.warn('Service Worker update check failed:', e);
       }
-    });
+    };
+    if(document.readyState==='complete')startServiceWorkerUpdate();
+    else window.addEventListener('load',startServiceWorkerUpdate,{once:true});
   }

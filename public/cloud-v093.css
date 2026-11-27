@@ -1,0 +1,8 @@
+body.cloud-locked > :not(#cloudGate):not(script) { display:none !important; }
+body:not(.cloud-locked) > #cloudGate { display:none !important; }
+#cloudLogin:not([hidden]) { display:grid; gap:12px; text-align:left; }
+#cloudLogin label { display:grid; gap:6px; font-size:14px; }
+#cloudLogin input { width:100%; box-sizing:border-box; min-height:44px; padding:10px; font-size:16px; border:1px solid #aaa; border-radius:10px; }
+#cloudGate button, .cloud-card button { min-height:42px; padding:8px 13px; margin:4px; border-radius:10px; }
+#cloudGate [hidden], .cloud-card [hidden] { display:none !important; }
+#cloudStatus, #cloudGateStatus { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; }
