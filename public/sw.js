@@ -1,8 +1,8 @@
-const CACHE_NAME = 'narou-reader-v092';
+const CACHE_NAME = 'narou-reader-v093';
 const STATIC_ASSETS = [
   '/manifest.webmanifest',
   '/styles-v092.css',
-  '/app-v092.js',
+  '/app-v093.js',
   '/toc/n3669fw.json',
   '/local/elmea-side-story-01.json',
   '/speech-keepalive.wav'

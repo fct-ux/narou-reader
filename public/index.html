@@ -23,7 +23,7 @@
         <button type="submit">読む</button>
       </form>
       <p class="hint">「小説家になろう」の各話URLを貼り付けてください。</p>
-      <div class="home-meta"><p id="prefetchStatus" class="prefetch-status">先読み 0/10</p><p class="app-version">v0.9.2</p></div>
+      <div class="home-meta"><p id="prefetchStatus" class="prefetch-status">先読み 0/10</p><p class="app-version">v0.9.3-dev</p></div>
     </section>
 
     <section id="newEpisodeCard" class="history-card new-episode-card">
@@ -241,10 +241,10 @@
       </section>
 
       <section class="speech-section">
-        <div class="speech-section-title">読み上げ辞書</div>
+        <div class="speech-section-title">マイ辞書</div><p class="speech-help">ヘルモードの標準辞書は自動適用。原作ルビも新規取得した本文で利用します。編集は「辞書を保存」で確定します。</p>
         <p class="speech-help">1行に「表記=よみ」。例：ロザリナ=ろざりな</p>
         <textarea id="speechDictionary" class="speech-dictionary" rows="4" placeholder="ロザリナ=ろざりな&#10;聖珠=せいじゅ"></textarea>
-        <button id="speechDictionarySave" type="button" class="speech-sub-button">辞書を保存</button>
+        <button id="speechDictionarySave" type="button" class="speech-sub-button">辞書を保存</button><button id="speechDictionaryExport" type="button" class="speech-sub-button">辞書を書き出す</button><label class="speech-help">辞書を取り込む（追加・既存優先）<input id="speechDictionaryImport" type="file" accept=".json,application/json"></label>
       </section>
 
       <div class="speech-start-actions">
@@ -262,6 +262,6 @@
 
 
   <div id="newEpisodeToast" class="new-episode-toast hidden" role="status" aria-live="polite"></div>
-  <script src="/app-v092.js" defer></script>
+  <script src="/app-v093.js" defer></script>
 </body>
 </html>
