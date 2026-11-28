@@ -1,8 +1,10 @@
-const CACHE_NAME = 'narou-reader-v092';
+const CACHE_NAME = 'narou-reader-v093-cloud-dev1';
 const STATIC_ASSETS = [
   '/manifest.webmanifest',
   '/styles-v092.css',
-  '/app-v092.js',
+  '/app-v093.js',
+  '/cloud-v093.js',
+  '/cloud-v093.css',
   '/toc/n3669fw.json',
   '/local/elmea-side-story-01.json',
   '/speech-keepalive.wav'
@@ -34,6 +36,9 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   const url = new URL(req.url);
+
+  // Firebase Hosting reserved paths must bypass service worker caching.
+  if (url.origin===self.location.origin && url.pathname.startsWith('/__/')) return;
 
   // Always network-first/no-cache for the app shell and service worker.
   if (url.origin === self.location.origin && (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/sw.js')) {
