@@ -142,7 +142,7 @@
   setInterval(()=>{if(dirty.size&&remoteKnown)flush();},60000);
   async function init(){
     try{
-      const sdk='https://www.gstatic.com/firebasejs/13.4.0/';
+      const sdk='https://www.gstatic.com/firebasejs/13.3.0/';
       const [app,authApi,store]=await Promise.all([import(sdk+'firebase-app.js'),import(sdk+'firebase-auth.js'),import(sdk+'firebase-firestore.js')]);
       const response=await fetch('/__/firebase/init.json',{cache:'no-store'});
       if(!response.ok)throw Error('Firebase configuration unavailable');
